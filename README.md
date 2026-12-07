@@ -42,7 +42,7 @@ From IsoBuster 5.3 onwards there is also support for a **virtual file**.  A way 
 
 *An iso file is missing its first 100 (2048-byte sized) blocks and hence all offsets are wrong, fix this by preceding it with a virtual file containing all zeroes*
 ```
-\\*\.iso:2048000:0x00
+\\*\.iso:204800:0x00
 c:\file.iso
 ```
 <h2>Range in files</h2>
@@ -280,7 +280,7 @@ To improve readability, double "||" can be replaced by "|" again, by putting the
 <h4>Example</h4>
 
 ```
-\\#\img()<<\parts\part1.gz.001||\parts\part1.dsk.gz.002||\parts\part1.dsk.gz.003\>|part2.dsk>
+\\#\img()<<\parts\part1.gz.001||\parts\part1.dsk.gz.002||\parts\part1.dsk.gz.003>|part2.dsk>
 file.dsk
 ```
 <h2>Meta files</h2>

@@ -40,7 +40,7 @@ From IsoBuster 5.3 onwards there is also support for a **virtual file**.  A way 
 
 <h4>Example</h4> 
 
-*An iso file is missing its first 100 (2048-byte sized) blocks and hence all offsets are wrong, fix this by preceding it with a virtual file containing all zeroes*
+*An iso file is missing its first 100 (2048-byte sized) blocks and hence all offsets are wrong, fix this by preceding it with a virtual file containing all zeros*
 ```
 \\*\.iso:204800:0x00
 c:\file.iso
@@ -104,9 +104,9 @@ The first range works on the unzipped content, the second range tells IsoBuster 
 ```
 <h2>Target file in zip file</h2>
 
-From IsoBuster 5.5 onwards it is also possible to automatically select **a target** inside a zip file.
+From IsoBuster 5.5 onward it is also possible to automatically select **a target** inside a zip file.
 
-Wildcards are supported.  IsoBuster 5.5 onwards supports (most) image file types **including their associated files** inside a zip file.
+Wildcards are supported.  IsoBuster 5.5 onward supports (most) image file types **including their associated files** inside a zip file.
 To explain, in the case of a *.cue and the cue file references one or more *.bin or *.wav or .. files, they can all be located inside the same zip file,
 and IsoBuster will find them and open them (in memory, without creating temporary files).
 
@@ -124,7 +124,7 @@ The first dot (\.) inside the brackets is replaced by the wildcard asterix (\*).
 
 <h2>Help detect *.gz or *.bz2</h2>
 
-From IsoBuster 5.5 onwards it is also possible to help IsoBuster detect \*.gz or \*.bz2 files that don't have the proper extension (\*.gz or \*.bz2)
+From IsoBuster 5.5 onward it is also possible to help IsoBuster detect \*.gz or \*.bz2 files that don't have the proper extension (\*.gz or \*.bz2)
 
 If the file doesn't have an extension that helps IsoBuster detect the compression, you can use the proper prefix to let IsoBuster know
 
@@ -140,7 +140,7 @@ If the file doesn't have an extension that helps IsoBuster detect the compressio
 ```
 <h2>Image file as generic image file</h2>
 
-From IsoBuster 5.5 onwards it is also possible to use Image files in a multi-filename, to be treated like normal files.<br>
+From IsoBuster 5.5 onward it is also possible to use Image files in a multi-filename, to be treated like normal files.<br>
 The syntax is: `\\#\img(Offset, BlockSize, Size, Options)c:\path\filename.ext`<br>
 Offset, BlockSize and Size are in bytes, and they are optional.  Preferably let IsoBuster detect these values by itself.<br>
 Size is determined by the Image File format but it can be overruled by this value.<br>
@@ -187,7 +187,7 @@ Or pass the expected size to the first file:
 \\#\img()c:\path\sdc1.dd
 ..
 ```
-Or tell IsoBuster (via Size value -1) to explicitely use the MBR/GPT to determine the size:
+Or tell IsoBuster (via Size value -1) to explicitly use the MBR/GPT to determine the size:
 
 <h4>Example</h4>
 
@@ -211,7 +211,7 @@ tombraider2.cu2
 A \*.imlst file acts as a shortcut and it is merely an easier way to provide a multi-filename to IsoBuster.
 The same can still be achieved by passing the multi-filename via the command line.
 
-A file on every line translates to one single line with those files seperated by the "|" character.
+A file on every line translates to one single line with those files separated by the "|" character.
 
 <h4>Example</h4>
 
@@ -280,7 +280,7 @@ To improve readability, double "||" can be replaced by "|" again, by putting the
 <h4>Example</h4>
 
 ```
-\\#\img()<<\parts\part1.gz.001||\parts\part1.dsk.gz.002||\parts\part1.dsk.gz.003>|part2.dsk>
+\\#\img()<<\parts\part1.gz.001|\parts\part1.dsk.gz.002|\parts\part1.dsk.gz.003>|part2.dsk>
 file.dsk
 ```
 <h2>Meta files</h2>
@@ -288,7 +288,7 @@ file.dsk
 Several types of meta files can be included<br>
 These meta files contain useful information that is parsed and used, but they are not part of the bigger concatenated file.
 
-- [imlst](https://github.com/Isobuster/imlst/blob/main/README.md#nested-imlst-files) files (see further) *(From IsoBuster 5.5 onwards)*
+- [imlst](https://github.com/Isobuster/imlst/blob/main/README.md#nested-imlst-files) files (see further) *(From IsoBuster 5.5 onward)*
 - [ibpt](https://github.com/Isobuster/ibpt) files *(From IsoBuster 5.5 onwards)*
 
 <h2>Nested *.imlst files</h2>
@@ -299,12 +299,12 @@ Nested \*.imlst files are considered **meta** files in that they contain useful 
 <h4>Example</h4>
 
 ```
-\\#\img()<<\parts\part1.gz.001||\parts\part1.dsk.gz.002||\parts\part1.dsk.gz.003>|part2.dsk>
+\\#\img()<<\parts\part1.gz.001|\parts\part1.dsk.gz.002|\parts\part1.dsk.gz.003>|part2.dsk>
 file.dsk
 ```
 Could also be:
 ```
-\\#\\img()<<\parts\gzpart.imlst>|part2.dsk>
+\\#\img()<<\parts\gzpart.imlst>|part2.dsk>
 file.dsk
 ```
 <h4>Example</h4>
@@ -319,7 +319,7 @@ c:\clones\clone.2024.09.03.imlst
 ```
 <h2>Show an Open File Dialog</h2>
 
-From IsoBuster 5.5 onwards it is possible to show a dialog that allows you to select a file.<br>
+From IsoBuster 5.5 onward it is possible to show a dialog that allows you to select a file.<br>
 In other words, the filename can be changed while the \*.imlst is being loaded<br>
 The syntax is: `\\#\ofd(Title, Filter, Options)c:\path\filename.ext`<br>
 Currently only option `m` is supported, which allows you to select more than 1 files *(use with caution as the order of files cannot be guaranteed)*
@@ -351,7 +351,7 @@ Notice the ')' as part of the title inside the brackets is escaped*
 ```
 <h2>Set a path</h2>
 
-From IsoBuster 5.5 onwards.  IsoBuster builds a path based on the location of the \*.imlst file **if** not a full path is provided.
+From IsoBuster 5.5 onward.  IsoBuster builds a path based on the location of the \*.imlst file **if** not a full path is provided.
 Instead of providing a full path for every individual file you can also set the \\\\path= variable to that path
 
 <h4>Example</h4>

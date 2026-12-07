@@ -6,7 +6,7 @@
 
 Works on real files, virtual files, drives etc.
 
-It is a simple text file that contains a file or physical or logical drive per line.  Paths can be absolute or relative to the position of the \*.imlst file iself.
+It is a simple text file that contains a file or physical or logical drive per line.  Paths can be absolute or relative to the position of the \*.imlst file itself.
 It's an alternative to providing all files/drives [on the command line](https://www.isobuster.com/help/open_spanned_files_and_drives) as it follows the same logic, so best check out the link.
 
 This text and link serves as specification of the format. Other applications can use it as well, in the exact same way.  To improve sharing \*.imlst files between applications, please stick to the same implementation or use a different file extension if you deviate from it.
@@ -32,7 +32,7 @@ An exception to this rule (as implemented by IsoBuster) is when the first file i
 
 <h2>Virtual files</h2>
 
-From IsoBuster 5.3 onwards there is also support for a **virtual file**.  A way to insert virtual data between, after or before file(s).
+From IsoBuster 5.3 onward there is also support for a **virtual file**.  A way to insert virtual data between, after or before file(s).
 <br>The syntax is: `\\*\FileName:(-)Size:Pattern`
 1. FileName can be any name and must contain at least one character.  It can have a file extension, for instance *.dsk (which would help with proper detection of the image file in case it's the first file)
 2. Size must be present and is the number of bytes.  It can be decimal or hexadecimal (in which case it needs to start with 0x or end with h).  If Size is negative, for instance -512, reads in that part of the file will fail with an error.
@@ -47,7 +47,7 @@ c:\file.iso
 ```
 <h2>Range in files</h2>
 
-From IsoBuster 5.4 onwards it is also possible to select **a range inside a file, starting from a certain offset**
+From IsoBuster 5.4 onward it is also possible to select **a range inside a file, starting from a certain offset**
 
 The syntax is somewhat confusing because it's not the actual range that is provided, rather the parts of the file that need to be ignored.
 All bytes inside the Header range and all bytes inside the Footer range are ignored.  The remaining data that sits in the middle makes up for the resulting file.
@@ -120,7 +120,7 @@ Latter example can also exist in this form:
 c:\path\zipped_cue+iso.(..cue).ibzip
 ```
 When *.ibzip is associated with IsoBuster you can open it by simply double clicking the file.  If the filename syntax is *.(..ext).ibzip then IsoBuster will look for the first *.ext file inside the zip.
-The first dot (\.) inside the brackets is replaced by the wildcard asterix (\*).  If there is no leading dot (\.) the full name must match with a file inside the zip file.
+The first dot (\.) inside the brackets is replaced by the wildcard asterisk (\*).  If there is no leading dot (\.) the full name must match with a file inside the zip file.
 
 <h2>Help detect *.gz or *.bz2</h2>
 
@@ -272,7 +272,7 @@ As it is perfectly possible to pass a multi-filename to \\\\#\\img() that consis
 <h4>Example</h4>
 
 ```
-\\#\img()\parts\part1.gz.001||\parts\part1.dsk.gz.002||\parts\part1.dsk.gz.003||part2.dsk
+\\#\img()\parts\part1.dsk.gz.001||||\parts\part1.dsk.gz.002||||\parts\part1.dsk.gz.003||part2.dsk
 file.dsk
 ```
 To improve readability, double "||" can be replaced by "|" again, by putting the content between "<>".  Following example is exactly the same, but it uses <>
@@ -280,7 +280,7 @@ To improve readability, double "||" can be replaced by "|" again, by putting the
 <h4>Example</h4>
 
 ```
-\\#\img()<<\parts\part1.gz.001|\parts\part1.dsk.gz.002|\parts\part1.dsk.gz.003>|part2.dsk>
+\\#\img()<<\parts\part1.dsk.gz.001|\parts\part1.dsk.gz.002|\parts\part1.dsk.gz.003>|part2.dsk>
 file.dsk
 ```
 <h2>Meta files</h2>
@@ -289,17 +289,17 @@ Several types of meta files can be included<br>
 These meta files contain useful information that is parsed and used, but they are not part of the bigger concatenated file.
 
 - [imlst](https://github.com/Isobuster/imlst/blob/main/README.md#nested-imlst-files) files (see further) *(From IsoBuster 5.5 onward)*
-- [ibpt](https://github.com/Isobuster/ibpt) files *(From IsoBuster 5.5 onwards)*
+- [ibpt](https://github.com/Isobuster/ibpt) files *(From IsoBuster 5.5 onward)*
 
 <h2>Nested *.imlst files</h2>
 
-From IsoBuster 5.5 onwards it is also possible to nest \*.imlst files<br>
+From IsoBuster 5.5 onward it is also possible to nest \*.imlst files<br>
 Nested \*.imlst files are considered **meta** files in that they contain useful information that is parsed, but the \*.imlst files themselves are not part of the bigger concatenated file.
 
 <h4>Example</h4>
 
 ```
-\\#\img()<<\parts\part1.gz.001|\parts\part1.dsk.gz.002|\parts\part1.dsk.gz.003>|part2.dsk>
+\\#\img()<<\parts\part1.dsk.gz.001|\parts\part1.dsk.gz.002|\parts\part1.dsk.gz.003>|part2.dsk>
 file.dsk
 ```
 Could also be:

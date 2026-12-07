@@ -1,5 +1,11 @@
 # *.imlst and filename magic
 
+> **Using AI?** Let it read the instructions below first, so it doesn't have to guess the syntax:
+> - Create or fix any \*.imlst file: [isobuster-imlst](https://raw.githubusercontent.com/Isobuster/imlst/main/skills/isobuster-imlst/SKILL.md)
+> - Open a CloneZilla image in IsoBuster: [clonezilla-to-imlst](https://raw.githubusercontent.com/Isobuster/imlst/main/skills/clonezilla-to-imlst/SKILL.md) ([Python script](https://raw.githubusercontent.com/Isobuster/imlst/main/skills/clonezilla-to-imlst/scripts/clonezilla_to_imlst.py), also works without AI)
+>
+> You can also install the folders in [skills](https://github.com/Isobuster/imlst/tree/main/skills) as skills, in an AI tool that supports SKILL.md.
+> 
 *.imlst is a file extension, first developed for IsoBuster 5.2 and up.
 
 <h2>Concatenate files / drives / ..</h2>

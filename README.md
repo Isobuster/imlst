@@ -304,7 +304,7 @@ file.dsk
 ```
 Could also be:
 ```
-\\\\#\\img()<<\parts\gzpart.imlst>|part2.dsk>
+\\#\\img()<<\parts\gzpart.imlst>|part2.dsk>
 file.dsk
 ```
 <h4>Example</h4>
